@@ -1,7 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { admins } from "./access/admins";
-import { adminAndThemselves } from "./users/access/admin-and-themselves";
-
+import { adminOrSelf } from "./users/index";
 export const NotificationRegistrations: CollectionConfig = {
   slug: "notification-registrations",
   admin: {
@@ -10,15 +9,14 @@ export const NotificationRegistrations: CollectionConfig = {
   },
   access: {
     admin: admins,
-    create: adminAndThemselves,
-    read: adminAndThemselves,
-    update: adminAndThemselves,
-    delete: adminAndThemselves,
+    create: adminOrSelf,
+    read: adminOrSelf,
+    update: adminOrSelf,
+    delete: adminOrSelf,
   },
   fields: [
-    // a user should be able to have many registrations, change?
     {
-      name: "endpoint",
+      name: "endpoint", // endpoint is unique
       type: "text",
       required: true,
       unique: true,
