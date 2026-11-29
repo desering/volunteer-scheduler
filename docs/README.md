@@ -153,4 +153,4 @@ use [MailDev](https://maildev.github.io/maildev/):
 
 ### Running end-to-end tests
 
-See [Run end-to-end tests locally](e2e%20testing.md).
+See [End-to-end tests](e2e%20testing.md) for a guide on how to add and run e2e tests using Playwright.
