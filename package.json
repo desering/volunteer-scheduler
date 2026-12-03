@@ -11,7 +11,7 @@
     "check": "biome check --error-on-warnings",
     "check:staged": "biome check --error-on-warnings --staged --no-errors-on-unmatched",
     "lint:staged": "biome check --error-on-warnings --staged --no-errors-on-unmatched --write",
-    "payload": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload --disable-transpile",
+    "payload": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.ts payload",
     "start": "next start",
     "generate": "bun run --bun generate:importmap && bun run --bun generate:types && bun run --bun generate:panda",
     "generate:panda": "panda codegen",
@@ -58,6 +58,7 @@
     "react-dom": "19.2.6",
     "sharp": "0.35.5",
     "typebox": "1.3.22",
+    "web-push": "^4.0.0",
     "zod": "4.3.6"
   },
   "devDependencies": {
