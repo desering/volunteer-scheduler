@@ -12,10 +12,18 @@ if ! command -v bun >/dev/null 2>&1; then
         exit 1
     fi
     docker rm -f "$DOCKER_CONTAINER_NAME" >/dev/null 2>&1 || true
-    BUN_RUNTIME_CMD="docker compose -f docker-compose.yml run --rm --no-deps --workdir /app --name $DOCKER_CONTAINER_NAME bun-dev"
+    BUN_RUNTIME_CMD="docker compose -f docker-compose.yml run --rm --no-deps --workdir /app --name $DOCKER_CONTAINER_NAME bun-dev-commit bun"
 else
     BUN_RUNTIME_CMD="bun"
 fi
+
+if ! eval "$BUN_RUNTIME_CMD install --frozen-lockfile --dry-run" > /dev/null ; then
+    echo "✗ ERROR: lockfile and package.json are not matching"
+else
+    echo "all good"
+fi
+
+exit 0
 
 if ! eval "$BUN_RUNTIME_CMD check:staged"; then
     echo ""

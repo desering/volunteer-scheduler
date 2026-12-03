@@ -23,6 +23,14 @@ services:
       - "1025:1025"  # SMTP
     restart: always
 
+  bun-dev-commit:
+    extends:
+      service: bun-dev
+    depends_on: !reset []
+    build: !override
+      target: base
+    profiles: !reset []
+
   bun-dev:
     build:
       context: .
