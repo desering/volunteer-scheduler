@@ -13,7 +13,7 @@ export function SendPushNotification() {
         const reg = await navigator.serviceWorker.ready;
         const subscription = await reg.pushManager.getSubscription();
         if (subscription) {
-          await sendTestNotification("Test", subscription.toJSON());
+          await sendTestNotification("Test", subscription);
         }
       }}
     >
