@@ -1,5 +1,6 @@
 "use server";
 
+import type { PushSubscription } from "@types/web-push";
 import * as webpush from "web-push";
 
 const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
@@ -13,7 +14,7 @@ webpush.setVapidDetails("mailto:info@desering.org", publicKey, privateKey);
 
 export async function sendTestNotification(
   message: string,
-  sub: PushSubscriptionJSON,
+  sub: PushSubscription,
 ) {
   const payload = JSON.stringify({
     title: "New Notification",
