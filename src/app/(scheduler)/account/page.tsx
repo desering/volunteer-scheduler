@@ -4,9 +4,9 @@ import { Container, HStack, panda, VStack } from "styled-system/jsx";
 import { CalendarLinkSection } from "@/components/calendar-link-section";
 import { EditUserNotificationPreferences } from "@/components/edit-user-notifications-preference-button";
 import { RegisterPushNotificationsButton } from "@/components/register-push-test-button";
+import { SendPushNotification } from "@/components/send-push-test-button";
 import { getUser } from "@/lib/services/get-user";
 import { getWebcalToken } from "@/lib/services/get-webcal-token";
-import { SendPushNotification } from "@/components/send-push-test-button";
 
 export default async function Page() {
   const { user } = await getUser();
