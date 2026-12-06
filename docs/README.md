@@ -52,73 +52,72 @@ not for the build process. See
 [this issue](https://github.com/payloadcms/payload/issues/15015) for details.
 
 ### Run the project locally
+#### Prepare the environment
 
 1. Clone the repository:
    ```shell
    git clone git@github.com:desering/volunteer-scheduler.git
    ```
 
-2. Because of macOS, and its BSD `sed`:
+1. Because of macOS, and its BSD `sed`:
    ```shell
-   source .github/scripts/functions.sh
+   source scripts/functions.sh
    ```
 
-3. Create a `.env` file and generate a secret key for Payload:
+1. Create a `.env` file and generate a secret key for Payload:
    ```shell
    cp .env.example .env
    sedi -e "s/PAYLOAD_SECRET_PLACEHOLDER/$(openssl rand -hex 32)/g" .env
    ```
 
-Then choose between:
+---
 
-<details>
-<summary>Run the project locally with docker only</summary>
+#### (option a.) Run the project locally with docker only
 
-### _with docker only_
-
-4. Start development services (database, mail, bun):
+1. Source the docker script
    ```shell
-   docker compose --profile bun up
+   source scripts/bun-docker.sh
    ```
 
-5. If your dependencies change, rebuild the image:
+1. Install all dependencies:
    ```shell
-   docker compose --profile bun build
+   docker_bun install
    ```
-   and restart docker compose
 
-> This configuration stores your local build cache (`.next`) in a dedicated volume and `node_modules` are in the docker bun image.
+1. Start development services (database, mail, Next.js server):
+   ```shell
+   docker_dev_server start
+   ```
+   Stop it with CTRL+C/⌘+C
 
-</details>
+> Notes:
+> Starting the server rebuilds the image and does a check on a lockfile.
 
-<details>
-<summary>Run the project locally using standalone bun</summary>
+#### (option b.) Run the project locally using standalone bun
 
-### _using standalone `bun`_
-
-4. Replace docker container names with localhost
+1. Replace docker container names with localhost
    ```shell
    sedi '/^SMTP_HOST=/s|maildev|localhost|' .env
    sedi '/^DATABASE_URI=/s|@postgres:|@localhost:|' .env
    ```
 
-5. Install all dependencies:
+1. Install all dependencies:
    ```shell
    bun install
    ```
 
-6. Start additional development services (database, mail):
+1. Start additional development services (database, mail):
    ```shell
    docker compose up
    ```
 
-7. Start the Next.js development server:
+1. Start the Next.js development server:
    ```shell
    bun --bun dev
    ```
+---
 
-> This configuration stores your local build cache (`.next`) and `node_modules` in your host filesystem.
-</details>
+Both options a. & b. store any install artifacts in the project folder (`node_modules`) and should be interchangable.
 
 You should now be able to access your local version of `volunteer-scheduler` at
 http://localhost:3000/.

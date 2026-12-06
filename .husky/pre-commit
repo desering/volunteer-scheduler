@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -e
+set -u
 
 echo "Running pre-commit checks..."
-
-DOCKER_CONTAINER_NAME="husky-bun-runtime"
 
 if ! command -v bun >/dev/null 2>&1; then
     echo "no local 'bun', using docker" >&2
@@ -11,19 +10,17 @@ if ! command -v bun >/dev/null 2>&1; then
         echo "cannot find 'docker', check failed to run" >&2
         exit 1
     fi
-    docker rm -f "$DOCKER_CONTAINER_NAME" >/dev/null 2>&1 || true
-    BUN_RUNTIME_CMD="docker compose -f docker-compose.yml run --rm --no-deps --workdir /app --name $DOCKER_CONTAINER_NAME bun-dev-commit bun"
+    . scripts/bun-docker.sh
+    BUN_RUNTIME_CMD="docker_bun"
 else
     BUN_RUNTIME_CMD="bun"
 fi
 
 if ! eval "$BUN_RUNTIME_CMD install --frozen-lockfile --dry-run" > /dev/null ; then
+    echo -e "note: \"$ $BUN_RUNTIME_CMD install\""
     echo "✗ ERROR: lockfile and package.json are not matching"
-else
-    echo "all good"
+    exit 1
 fi
-
-exit 0
 
 if ! eval "$BUN_RUNTIME_CMD check:staged"; then
     echo ""
