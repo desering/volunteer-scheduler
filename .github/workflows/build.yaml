@@ -85,6 +85,47 @@ jobs:
       - name: "Trivy: fail if vulnerabilities are found"
         run: trivy convert --exit-code 1 trivy-result.json
 
+  playwright:
+    needs: [ docker ]
+    runs-on: [ubuntu-26.04]
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_DB: schedule
+          POSTGRES_USER: schedule
+          POSTGRES_PASSWORD: schedule
+        options: >-
+          --health-cmd "pg_isready -U schedule -d schedule"
+          --health-interval 5s
+          --health-retries 10
+      # the image built by the docker job, GitHub waits for its HEALTHCHECK from the Dockerfile
+      app:
+        image: ghcr.io/desering/${{ github.event.repository.name }}:${{ github.sha }}
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          DATABASE_URI: postgresql://schedule:schedule@postgres:5432/schedule
+          PAYLOAD_SECRET: dummy-for-playwright
+          SERVER_URL: http://localhost:3000
+        ports:
+          - 3000:3000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: ".bun-version"
+      - run: bun ci
+      - run: bunx playwright install --with-deps
+      - run: bun run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
   deploy-to-coolify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [ docker ]
