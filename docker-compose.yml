@@ -19,8 +19,8 @@ services:
     image: maildev/maildev:latest
     container_name: maildev
     ports:
-      - "1080:1080"  # Web UI
-      - "1025:1025"  # SMTP
+      - "1080:1080" # Web UI
+      - "1025:1025" # SMTP
     restart: always
 
   bun-dev:
@@ -35,7 +35,7 @@ services:
     volumes:
       - .:/app # bind mount source for live edits
       - bun_next_cache:/app/.next # separate volume for cache
-      - /app/node_modules  # mask container's installed deps (in the image)
+      - /app/node_modules # mask container's installed deps (in the image)
     tty: true
     depends_on:
       postgres:

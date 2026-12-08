@@ -22,7 +22,7 @@ if ! eval "$BUN_RUNTIME_CMD check:staged"; then
     echo "✗ ERROR: Biome check failed!"
     echo ""
     echo "To fix the issues, run:"
-    echo "  bun lint:staged"
+    echo "  bun lint"
     echo ""
     echo "Then stage your changes and commit again:"
     echo "  git add ."
@@ -32,4 +32,3 @@ if ! eval "$BUN_RUNTIME_CMD check:staged"; then
 fi
 
 echo "✓ All pre-commit checks passed."
-

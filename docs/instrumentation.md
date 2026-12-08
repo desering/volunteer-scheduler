@@ -2,13 +2,11 @@
 
 This document describes how logging, metrics, and tracing are implemented in the application.
 
-
 ## Logs
 
 We use [Pino](https://getpino.io/) for structured logging.
 
 For configuration details and usage guidelines, see [Logging](./Logging.md).
-
 
 ## Metrics
 
@@ -32,9 +30,9 @@ OtelMetrics.trackRequest({
 ```
 
 This records:
-* An HTTP request count
-* The request duration
 
+- An HTTP request count
+- The request duration
 
 ### HTTP API metrics wrapper
 
@@ -46,20 +44,18 @@ For most API routes, a shared HTTP wrapper is available that automatically recor
 This ensures consistent metric collection across all API endpoints.
 
 ```ts
-import { apiFunctionCall } from "@/lib/services/api-function-call"
+import { apiFunctionCall } from "@/lib/services/api-function-call";
 import { route } from "@/utils/http";
 
 // replace `/path/of/api` with your actual api route
 export const GET = route(
   "/path/of/api",
   async (_req: NextRequest, ctx: RouteContext<"/path/of/api">) => {
-    
     // replace `apiFunctionCall` with your api call
     return Response.json(await apiFunctionCall());
   },
 );
 ```
-
 
 ## Traces
 

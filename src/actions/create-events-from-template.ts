@@ -78,7 +78,7 @@ export const createEventsFromTemplate = async (
 
     await payload.db.commitTransaction(transactionID);
   } catch (error) {
-    payload.db.rollbackTransaction(transactionID);
+    await payload.db.rollbackTransaction(transactionID);
     throw error;
   }
 };
