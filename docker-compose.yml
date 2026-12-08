@@ -34,17 +34,15 @@ services:
     # user: 1001:1001 # "nextjs:nodejs" inside the container
     volumes:
       - .:/app # bind mount source for live edits
-      - bun_next_cache:/app/.next # separate volume for cache
-      - /app/node_modules  # mask container's installed deps (in the image)
     tty: true
+    read_only: true
     depends_on:
       postgres:
         condition: service_healthy
-    command: sh -c "bun run --bun dev"
-    restart: always
+    command: sh -c "bun install --frozen-lockfile --dry-run >/dev/null && bun run --bun dev || exit 1"
+    restart: no
     profiles:
       - bun
 
 volumes:
   pgdata:
-  bun_next_cache:

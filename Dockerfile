@@ -13,20 +13,10 @@ RUN apk add git # for "staged" biome commands
 
 RUN chown -R bun .
 
-COPY package.json bun.lock ./
-RUN bun install
-
-RUN mkdir .next
-RUN touch next-env.d.ts
-
-RUN chown bun:bun \
-          node_modules \
-          .next \
-          next-env.d.ts
-
 USER bun:bun
+
 EXPOSE 3000
-CMD ["bun", "run", "--bun", "--hot", "dev"]
+CMD ["bun", "run", "--bun", "dev"]
 
 ### Stage: dependencies for deployment server
 ###
