@@ -31,14 +31,14 @@ and interfaces exposed by Payload.
 Install the following prerequisites:
 
 1. docker runtime, pick one:
-   * [Docker "Engine"](https://docs.docker.com/engine/)
-   * [Docker Desktop](https://docs.docker.com/desktop/)
-     * macOS tip: `brew install --cask rancher`
-   * [Rancher Desktop](https://rancherdesktop.io/)
-     * macOS tip: `brew install --cask docker-desktop`
+   - [Docker "Engine"](https://docs.docker.com/engine/)
+   - [Docker Desktop](https://docs.docker.com/desktop/)
+     - macOS tip: `brew install --cask rancher`
+   - [Rancher Desktop](https://rancherdesktop.io/)
+     - macOS tip: `brew install --cask docker-desktop`
 
 2. optionally, get the [Bun Javascript Runtime](https://bun.com/)
-   * macOS Homebrew: `brew tap oven-sh/bun; brew install bun`
+   - macOS Homebrew: `brew tap oven-sh/bun; brew install bun`
 
 **Payload compatibility with the Bun Runtime**
 
@@ -54,16 +54,19 @@ not for the build process. See
 ### Run the project locally
 
 1. Clone the repository:
+
    ```shell
    git clone git@github.com:desering/volunteer-scheduler.git
    ```
 
 2. Because of macOS, and its BSD `sed`:
+
    ```shell
    source .github/scripts/functions.sh
    ```
 
 3. Create a `.env` file and generate a secret key for Payload:
+
    ```shell
    cp .env.example .env
    sedi -e "s/PAYLOAD_SECRET_PLACEHOLDER/$(openssl rand -hex 32)/g" .env
@@ -77,14 +80,17 @@ Then choose between:
 ### _with docker only_
 
 4. Start development services (database, mail, bun):
+
    ```shell
    docker compose --profile bun up
    ```
 
 5. If your dependencies change, rebuild the image:
+
    ```shell
    docker compose --profile bun build
    ```
+
    and restart docker compose
 
 > This configuration stores your local build cache (`.next`) in a dedicated volume and `node_modules` are in the docker bun image.
@@ -97,22 +103,26 @@ Then choose between:
 ### _using standalone `bun`_
 
 4. Replace docker container names with localhost
+
    ```shell
    sedi '/^SMTP_HOST=/s|maildev|localhost|' .env
    sedi '/^DATABASE_URI=/s|@postgres:|@localhost:|' .env
    ```
 
 5. Install all dependencies:
+
    ```shell
    bun install
    ```
 
 6. Start additional development services (database, mail):
+
    ```shell
    docker compose up
    ```
 
 7. Start the Next.js development server:
+
    ```shell
    bun --bun dev
    ```
@@ -149,4 +159,4 @@ Payload requires an external mail server to send emails like password resets or
 shift reminders. To view emails sent from your local development environment,
 use [MailDev](https://maildev.github.io/maildev/):
 
-* with above dev docker compose it should be running on http://localhost:1080/#/
+- with above dev docker compose it should be running on http://localhost:1080/#/

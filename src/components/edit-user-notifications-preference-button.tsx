@@ -73,8 +73,10 @@ export function EditUserNotificationPreferences({ user }: Props) {
         return res.json();
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notification-preferences"] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["notification-preferences"],
+      });
       toaster.create({
         type: "success",
         title: "Notification preference updated",

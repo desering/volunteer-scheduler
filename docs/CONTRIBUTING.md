@@ -7,7 +7,8 @@ Below you'll find a set of guidelines for how to contribute to
 
 Please first have a look at our project board and check if a similar issue
 already exists:
-* https://github.com/orgs/desering/projects/2/views/1
+
+- https://github.com/orgs/desering/projects/2/views/1
 
 If not, then you're welcome to create a new issue in the leftmost "New" column.
 
@@ -23,7 +24,8 @@ us a poke on
 
 If you want to work on an issue, please have a look at the "Ready to be picked
 up" column of our project board:
-* https://github.com/orgs/desering/projects/2/views/1
+
+- https://github.com/orgs/desering/projects/2/views/1
 
 Signal that you are picking up a specific issue by moving it to the "In
 progress" column and adding yourself as an assignee.
@@ -89,12 +91,12 @@ to inspect and test your changes in a "live" environment.
 
 Currently, maintainers are:
 
-* [spaaacetoast](https://github.com/spaaacetoast)
-    * Focus: frontend, UI, UX
-    * Expect a review within 1 week or by Sunday
-* [baer95](https://github.com/baer95)
-    * Focus: backend, automation, deployments
-    * Expect a review within a few days
+- [spaaacetoast](https://github.com/spaaacetoast)
+  - Focus: frontend, UI, UX
+  - Expect a review within 1 week or by Sunday
+- [baer95](https://github.com/baer95)
+  - Focus: backend, automation, deployments
+  - Expect a review within a few days
 
 The final decision about accepting a contribution lies with the maintainers, and
 fulfilling all requirements does not guarantee that your change will be merged.

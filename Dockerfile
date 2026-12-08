@@ -1,7 +1,7 @@
 FROM oven/bun:1.4.5-alpine AS base
 
 # Patch OS-level vulnerabilities not yet fixed in the base image
-RUN apk upgrade --no-cache libcrypto3 libssl3 musl musl-utils zlib
+RUN apk upgrade --no-cache libcrypto3 libssl3 busybox busybox-binsh ssl_client
 
 WORKDIR /app
 
@@ -20,9 +20,9 @@ RUN mkdir .next
 RUN touch next-env.d.ts
 
 RUN chown bun:bun \
-          node_modules \
-          .next \
-          next-env.d.ts
+  node_modules \
+  .next \
+  next-env.d.ts
 
 USER bun:bun
 EXPOSE 3000
@@ -52,11 +52,11 @@ RUN bun run --bun build
 FROM base AS run
 
 LABEL org.opencontainers.image.title="volunteer-scheduler" \
-      org.opencontainers.image.description="Discover and sign up for events and volunteering opportunities in our community space" \
-      org.opencontainers.image.authors="De Sering Tech Circle" \
-      org.opencontainers.image.url="https://github.com/desering/volunteer-scheduler/" \
-      org.opencontainers.image.source="https://github.com/desering/volunteer-scheduler/" \
-      org.opencontainers.image.licenses="AGPL-3.0-only"
+  org.opencontainers.image.description="Discover and sign up for events and volunteering opportunities in our community space" \
+  org.opencontainers.image.authors="De Sering Tech Circle" \
+  org.opencontainers.image.url="https://github.com/desering/volunteer-scheduler/" \
+  org.opencontainers.image.source="https://github.com/desering/volunteer-scheduler/" \
+  org.opencontainers.image.licenses="AGPL-3.0-only"
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
@@ -65,7 +65,7 @@ ENV HOSTNAME="0.0.0.0"
 ENV TZ=UTC
 
 RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+  adduser --system --uid 1001 nextjs
 
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing

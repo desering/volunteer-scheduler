@@ -1,8 +1,8 @@
 # Security scanning with Trivy
 
-* https://github.com/aquasecurity/trivy
-* https://trivy.dev/
-* https://trivy.dev/docs/latest/guide/
+- https://github.com/aquasecurity/trivy
+- https://trivy.dev/
+- https://trivy.dev/docs/latest/guide/
 
 ## 7 rules to improve trivy usefulness
 
@@ -19,17 +19,20 @@ https://medium.com/@DynamoDevOps/trivy-is-noise-by-default-heres-the-seven-rule-
 ## Commands
 
 Run scan:
+
 ```shell
 # uses trivy.yaml, outputs json report. Same as what github actions does.
 trivy image ghcr.io/desering/volunteer-scheduler:dev
 ```
 
 Generate table report:
+
 ```shell
 trivy convert --scanners vuln,misconfig,secret,license --format table --table-mode detailed --output trivy-detail-table.txt trivy-result.json
 ```
 
 Fail if `HIGH,CRITICAL` vulnerabilities are found:
+
 ```shell
 trivy convert --exit-code 1 trivy-result.json
 ```

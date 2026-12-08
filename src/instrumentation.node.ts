@@ -25,9 +25,11 @@ const sdk = new NodeSDK({
     [ATTR_SERVICE_NAME]: "volunteer-scheduler",
   }),
   spanProcessors: [new BatchSpanProcessor(traceExporter)],
-  metricReader: new PeriodicExportingMetricReader({
-    exporter: metricsExporter,
-  }),
+  metricReaders: [
+    new PeriodicExportingMetricReader({
+      exporter: metricsExporter,
+    }),
+  ],
   instrumentations: [new HttpInstrumentation()],
 });
 

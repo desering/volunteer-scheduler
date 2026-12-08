@@ -7,21 +7,21 @@ This project uses [Pino](https://getpino.io/) for structured logging.
 Import the logger and use it throughout your application:
 
 ```typescript
-import { logger } from '@/lib/logger';
+import { logger } from "@/lib/logger";
 
 // Basic logging
-logger.info('Application started');
-logger.error('Something went wrong');
-logger.debug('Debug information');
-logger.warn('Warning message');
+logger.info("Application started");
+logger.error("Something went wrong");
+logger.debug("Debug information");
+logger.warn("Warning message");
 
 // Structured logging with context
-logger.info({ userId: 123, action: 'login' }, 'User logged in');
-logger.error({ err, requestId }, 'Request failed');
+logger.info({ userId: 123, action: "login" }, "User logged in");
+logger.error({ err, requestId }, "Request failed");
 
 // Child loggers for specific contexts
 const userLogger = logger.child({ userId: 123 });
-userLogger.info('User action performed');
+userLogger.info("User action performed");
 ```
 
 ## Configuration
@@ -38,6 +38,7 @@ LOG_LEVEL=error bun dev    # Only errors
 ```
 
 Available levels (in order of priority):
+
 - `trace` - Very detailed debugging
 - `debug` - Debug information
 - `info` - General informational messages (default)
@@ -48,11 +49,13 @@ Available levels (in order of priority):
 ### Development vs Production
 
 **Development mode** (`NODE_ENV !== 'production'`):
+
 - Uses `pino-pretty` for human-readable formatted output
 - Colorized output
 - Timestamp formatting
 
 **Production mode** (`NODE_ENV === 'production'`):
+
 - Outputs structured JSON logs
 - Optimized for log aggregation systems
 - Better performance
@@ -60,6 +63,7 @@ Available levels (in order of priority):
 ## Best Practices
 
 1. **Use structured logging** - Pass objects as the first argument:
+
    ```typescript
    // Good
    logger.info({ userId, eventId }, 'User signed up for event');
@@ -76,6 +80,7 @@ Available levels (in order of priority):
    - `fatal`: Severe errors that cause premature termination
 
 3. **Avoid logging sensitive information**:
+
    ```typescript
    // Bad - exposes passwords
    logger.info({ user }, 'User logged in');
@@ -85,6 +90,7 @@ Available levels (in order of priority):
    ```
 
 4. **Use child loggers for context**:
+
    ```typescript
    const requestLogger = logger.child({ requestId, userId });
    requestLogger.info('Processing request');
@@ -97,18 +103,18 @@ Available levels (in order of priority):
 ### Server-side logging
 
 ```typescript
-import { logger } from '@/lib/logger';
+import { logger } from "@/lib/logger";
 
 export async function GET(request: Request) {
-  logger.info('API request received');
+  logger.info("API request received");
 
   try {
     const data = await fetchData();
-    logger.debug({ dataCount: data.length }, 'Data fetched successfully');
+    logger.debug({ dataCount: data.length }, "Data fetched successfully");
     return Response.json(data);
   } catch (err) {
-    logger.error({ err }, 'Failed to fetch data');
-    return Response.json({ error: 'Internal server error' }, { status: 500 });
+    logger.error({ err }, "Failed to fetch data");
+    return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 }
 ```
@@ -116,20 +122,20 @@ export async function GET(request: Request) {
 ### Server actions
 
 ```typescript
-'use server';
+"use server";
 
-import { logger } from '@/lib/logger';
+import { logger } from "@/lib/logger";
 
 export async function createEvent(data: EventData) {
-  logger.info({ eventName: data.name }, 'Creating event');
+  logger.info({ eventName: data.name }, "Creating event");
 
   try {
     const event = await db.events.create(data);
-    logger.info({ eventId: event.id }, 'Event created successfully');
+    logger.info({ eventId: event.id }, "Event created successfully");
     return { success: true, event };
   } catch (err) {
-    logger.error({ err, eventName: data.name }, 'Failed to create event');
-    return { success: false, error: 'Failed to create event' };
+    logger.error({ err, eventName: data.name }, "Failed to create event");
+    return { success: false, error: "Failed to create event" };
   }
 }
 ```

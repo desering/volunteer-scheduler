@@ -30,8 +30,8 @@ by @baer95 (scope: `read:packages`).
 The server itself is a virtual server, running in
 [Hetzner Cloud](https://www.hetzner.com/cloud/) and managed in code here:
 
-* https://github.com/desering/terraform (creating the server, resources, cpu, memory, etc.)
-* https://github.com/desering/ansible (configuring the OS, installing Coolify, etc.)
+- https://github.com/desering/terraform (creating the server, resources, cpu, memory, etc.)
+- https://github.com/desering/ansible (configuring the OS, installing Coolify, etc.)
 
 The server currently (January 2026) costs ~8eur/month and also runs many other
 projects for De Sering.

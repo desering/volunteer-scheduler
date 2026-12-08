@@ -70,8 +70,10 @@ export const EventDetailsDrawer = (props: Props) => {
     mutationFn: async (id: number) => {
       await deleteSignupAction({ id });
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["events", props.eventId] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["events", props.eventId],
+      });
       setSelectedRoleId(undefined);
     },
   });
@@ -80,8 +82,10 @@ export const EventDetailsDrawer = (props: Props) => {
     mutationFn: async (variables: { eventId: number; roleId: number }) => {
       await createSignupAction(variables);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["events", props.eventId] });
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["events", props.eventId],
+      });
       selectCurrentRole();
       animateFireworks(Date.now() + 1500);
     },

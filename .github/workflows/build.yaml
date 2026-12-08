@@ -50,7 +50,7 @@ jobs:
           tags: ${{ env.IMAGE_TAGS }}
 
   trivy:
-    needs: [ docker ]
+    needs: [docker]
     runs-on: [ubuntu-26.04]
     steps:
       - uses: actions/checkout@v7
@@ -65,8 +65,8 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           trivy-config: trivy.yaml
-          image-ref: '${{ env.DOCKER_REPO }}/${{ github.event.repository.name }}:${{ github.sha }}'
-          version: 'v0.76.1'
+          image-ref: "${{ env.DOCKER_REPO }}/${{ github.event.repository.name }}:${{ github.sha }}"
+          version: "v0.76.1"
 
       - name: "Trivy: render results as table"
         run: trivy convert --scanners vuln,misconfig,secret,license --format table --table-mode detailed --output trivy-detail-table.txt trivy-result.json
@@ -87,7 +87,7 @@ jobs:
 
   deploy-to-coolify:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [ docker ]
+    needs: [docker]
     runs-on: [ubuntu-26.04]
     environment: production
     steps:

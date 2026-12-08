@@ -11,23 +11,23 @@ updates:
     cooldown:
       exclude:
         - oven/bun
-    patterns: [ "oven/bun" ]
+    patterns: ["oven/bun"]
     groups:
       bun-patch:
-        patterns: [ "oven/bun" ]
+        patterns: ["oven/bun"]
         update-types: ["patch"]
 
   # project dependencies
-#  - package-ecosystem: "bun"
-#    directory: "/"
-#    schedule:
-#      interval: "weekly"
-#    open-pull-requests-limit: 10
-#    groups:
-#      payload-monorepo:
-#        patterns:
-#          - "payload"
-#          - "@payloadcms/*"
+  #  - package-ecosystem: "bun"
+  #    directory: "/"
+  #    schedule:
+  #      interval: "weekly"
+  #    open-pull-requests-limit: 10
+  #    groups:
+  #      payload-monorepo:
+  #        patterns:
+  #          - "payload"
+  #          - "@payloadcms/*"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
