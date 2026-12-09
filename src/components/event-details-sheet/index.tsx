@@ -2,7 +2,7 @@ import { Portal } from "@ark-ui/react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
-import { SendIcon } from 'lucide-react'
+import { SendIcon, SquarePen } from 'lucide-react'
 import { isBefore, startOfDay } from "date-fns";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import Link from "next/link";
@@ -231,7 +231,9 @@ export const EventDetailsDrawer = (props: Props) => {
                 <Sheet.Header>
                   <Flex gap="2" alignItems={"flex-end"}>
                     <Sheet.Title fontSize="2xl">{details?.title}</Sheet.Title>
-                  <Button
+                  </Flex>
+                  <Flex gap="2" alignItems={"flex-end"}>
+                    <Button
                     size="sm"
                     colorPalette={copied ? "tomato" : "olive"}
                     loading={
@@ -240,23 +242,26 @@ export const EventDetailsDrawer = (props: Props) => {
                       isDeleting ||
                       isFetchingEvents
                     }
-                    onClick={() => onShareButtonClicked()}><SendIcon/>{copied ? "Copied!" : "Share"}</Button>
+                    variant="ghost"
+                    onClick={() => onShareButtonClicked()}><SendIcon/>{copied ? "Copied!" : "Share"}
+                    </Button>
+
                     {user?.roles?.includes("admin") && (
-                      <Link
+                      <Button
                         href={`/admin/collections/events/${details?.id}`}
-                        target={"_blank"}
-                        className={css({
-                          textDecoration: "underline",
-                          fontSize: "xl",
-                        })}
-                      >
-                        <HStack gap={1}>
-                          edit
-                          <SquarePenIcon size={16} />
-                        </HStack>
-                      </Link>
+                        size="sm"
+                        colorPalette={copied ? "tomato" : "olive"}
+                        loading={
+                          details === undefined ||
+                          isCreating ||
+                          isDeleting ||
+                          isFetchingEvents
+                        }
+                        onClick={() => onShareButtonClicked()}><SquarePen/>Edit
+                      </Button>
                     )}
                   </Flex>
+                  
                   <Sheet.Description>
                     <Badge>{timeRange}</Badge>
                   </Sheet.Description>
