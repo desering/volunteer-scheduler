@@ -40,7 +40,7 @@ type Props = {
 
 export const EventDetailsDrawer = (props: Props) => {
   const { user } = useAuth();
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const {
     data: details,
@@ -186,7 +186,7 @@ export const EventDetailsDrawer = (props: Props) => {
     const eventUrl = window.location.href;
     await navigator.clipboard.writeText(eventUrl);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000)
+    setTimeout(() => setCopied(false), 2000);
   }
 
   const descriptionDetailCss = css({
