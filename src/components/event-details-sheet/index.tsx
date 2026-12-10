@@ -248,7 +248,6 @@ export const EventDetailsDrawer = (props: Props) => {
                     {user?.roles?.includes("admin") && (
                       <Button
                         size="sm"
-                        colorPalette={copied ? "tomato" : "olive"}
                         loading={
                           details === undefined ||
                           isCreating ||
