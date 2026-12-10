@@ -186,8 +186,8 @@ export const EventDetailsDrawer = (props: Props) => {
     await navigator.clipboard.writeText(url);
     try {
       await navigator.share(shareDetails);
-    } catch (error) {
-      console.log(`Sharing failed: ${error}`);
+    } catch (_error) {
+      alert(`Sharing failed!`);
     }
   };
 
