@@ -2,9 +2,8 @@ import { Portal } from "@ark-ui/react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
-import { SendIcon, SquarePen } from 'lucide-react'
+import { SendIcon, SquarePen, XIcon } from 'lucide-react'
 import { isBefore, startOfDay } from "date-fns";
-import { SquarePenIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -248,7 +247,6 @@ export const EventDetailsDrawer = (props: Props) => {
 
                     {user?.roles?.includes("admin") && (
                       <Button
-                        href={`/admin/collections/events/${details?.id}`}
                         size="sm"
                         colorPalette={copied ? "tomato" : "olive"}
                         loading={
@@ -256,8 +254,10 @@ export const EventDetailsDrawer = (props: Props) => {
                           isCreating ||
                           isDeleting ||
                           isFetchingEvents
-                        }
-                        onClick={() => onShareButtonClicked()}><SquarePen/>Edit
+                        }>
+                          <SquarePen/>
+                          <Link href={`/admin/collections/events/${details?.id}`}>Edit
+                          </Link>
                       </Button>
                     )}
                   </Flex>
