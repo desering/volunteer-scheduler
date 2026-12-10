@@ -39,7 +39,6 @@ type Props = {
 
 export const EventDetailsDrawer = (props: Props) => {
   const { user } = useAuth();
-  const [copied, setCopied] = useState(false);
 
   const {
     data: details,
@@ -182,10 +181,14 @@ export const EventDetailsDrawer = (props: Props) => {
   };
 
   const onShareButtonClicked = async () => {
-    const eventUrl = window.location.href;
-    await navigator.clipboard.writeText(eventUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const url = window.location.href;
+    const shareDetails = { url };
+    await navigator.clipboard.writeText(url);
+    try {
+      await navigator.share(shareDetails);
+    } catch (error) {
+      console.log(`Sharing failed: ${error}`);
+    }
   };
 
   const descriptionDetailCss = css({
@@ -234,7 +237,7 @@ export const EventDetailsDrawer = (props: Props) => {
                   <Flex gap="2" alignItems={"flex-end"}>
                     <Button
                       size="sm"
-                      colorPalette={copied ? "tomato" : "olive"}
+                      colorPalette="olive"
                       loading={
                         details === undefined ||
                         isCreating ||
@@ -245,7 +248,7 @@ export const EventDetailsDrawer = (props: Props) => {
                       onClick={() => onShareButtonClicked()}
                     >
                       <SendIcon />
-                      {copied ? "Copied!" : "Share"}
+                      Share
                     </Button>
 
                     {user?.roles?.includes("admin") && (
