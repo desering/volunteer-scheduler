@@ -2,8 +2,8 @@ import { Portal } from "@ark-ui/react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
-import { SendIcon, SquarePen, XIcon } from 'lucide-react'
 import { isBefore, startOfDay } from "date-fns";
+import { SendIcon, SquarePen, XIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -186,7 +186,7 @@ export const EventDetailsDrawer = (props: Props) => {
     await navigator.clipboard.writeText(eventUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  }
+  };
 
   const descriptionDetailCss = css({
     "& a": {
@@ -233,16 +233,19 @@ export const EventDetailsDrawer = (props: Props) => {
                   </Flex>
                   <Flex gap="2" alignItems={"flex-end"}>
                     <Button
-                    size="sm"
-                    colorPalette={copied ? "tomato" : "olive"}
-                    loading={
-                      details === undefined ||
-                      isCreating ||
-                      isDeleting ||
-                      isFetchingEvents
-                    }
-                    variant="ghost"
-                    onClick={() => onShareButtonClicked()}><SendIcon/>{copied ? "Copied!" : "Share"}
+                      size="sm"
+                      colorPalette={copied ? "tomato" : "olive"}
+                      loading={
+                        details === undefined ||
+                        isCreating ||
+                        isDeleting ||
+                        isFetchingEvents
+                      }
+                      variant="ghost"
+                      onClick={() => onShareButtonClicked()}
+                    >
+                      <SendIcon />
+                      {copied ? "Copied!" : "Share"}
                     </Button>
 
                     {user?.roles?.includes("admin") && (
@@ -253,14 +256,15 @@ export const EventDetailsDrawer = (props: Props) => {
                           isCreating ||
                           isDeleting ||
                           isFetchingEvents
-                        }>
-                          <SquarePen/>
-                          <Link href={`/admin/collections/events/${details?.id}`}>Edit
-                          </Link>
+                        }
+                      >
+                        <SquarePen />
+                        <Link href={`/admin/collections/events/${details?.id}`}>
+                          Edit
+                        </Link>
                       </Button>
                     )}
                   </Flex>
-                  
                   <Sheet.Description>
                     <Badge>{timeRange}</Badge>
                   </Sheet.Description>
