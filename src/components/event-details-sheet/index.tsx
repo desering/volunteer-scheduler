@@ -183,11 +183,21 @@ export const EventDetailsDrawer = (props: Props) => {
   const onShareButtonClicked = async () => {
     const url = window.location.href;
     const shareDetails = { url };
-    await navigator.clipboard.writeText(url);
-    try {
-      await navigator.share(shareDetails);
-    } catch (_error) {
-      alert(`Sharing failed!`);
+    if (navigator.share) {
+      try {
+        await navigator.share(shareDetails).then(() => {});
+      } catch (error) {
+        if (error instanceof Error) {
+          const errorMessage = error.toString();
+          if (!errorMessage.includes("AbortError")) {
+            alert("Sharing failed!");
+          }
+        }
+      }
+    } else {
+      alert(
+        "Sharing is currently not supported on this browser, please switch to a one.",
+      );
     }
   };
 
