@@ -3,7 +3,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
 import { isBefore, startOfDay } from "date-fns";
-import { SquarePenIcon, XIcon } from "lucide-react";
+import { SendIcon, SquarePen, XIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -180,6 +180,27 @@ export const EventDetailsDrawer = (props: Props) => {
     createSignup({ eventId: id, roleId: _selectedRole });
   };
 
+  const onShareButtonClicked = async () => {
+    const url = window.location.href;
+    const shareDetails = { url };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareDetails).then(() => {});
+      } catch (error) {
+        if (error instanceof Error) {
+          const errorMessage = error.toString();
+          if (!errorMessage.includes("AbortError")) {
+            alert("Sharing failed!");
+          }
+        }
+      }
+    } else {
+      alert(
+        "Sharing is currently not supported on this browser, please switch to a one.",
+      );
+    }
+  };
+
   const descriptionDetailCss = css({
     "& a": {
       color: "blue.light.7",
@@ -222,20 +243,39 @@ export const EventDetailsDrawer = (props: Props) => {
                 <Sheet.Header>
                   <Flex gap="2" alignItems={"flex-end"}>
                     <Sheet.Title fontSize="2xl">{details?.title}</Sheet.Title>
+                  </Flex>
+                  <Flex gap="2" alignItems={"flex-end"}>
+                    <Button
+                      size="sm"
+                      colorPalette="olive"
+                      loading={
+                        details === undefined ||
+                        isCreating ||
+                        isDeleting ||
+                        isFetchingEvents
+                      }
+                      variant="ghost"
+                      onClick={() => onShareButtonClicked()}
+                    >
+                      <SendIcon />
+                      Share
+                    </Button>
+
                     {user?.roles?.includes("admin") && (
-                      <Link
-                        href={`/admin/collections/events/${details?.id}`}
-                        target={"_blank"}
-                        className={css({
-                          textDecoration: "underline",
-                          fontSize: "xl",
-                        })}
+                      <Button
+                        size="sm"
+                        loading={
+                          details === undefined ||
+                          isCreating ||
+                          isDeleting ||
+                          isFetchingEvents
+                        }
                       >
-                        <HStack gap={1}>
-                          edit
-                          <SquarePenIcon size={16} />
-                        </HStack>
-                      </Link>
+                        <SquarePen />
+                        <Link href={`/admin/collections/events/${details?.id}`}>
+                          Edit
+                        </Link>
+                      </Button>
                     )}
                   </Flex>
                   <Sheet.Description>
