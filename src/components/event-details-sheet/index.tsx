@@ -3,7 +3,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
 import { isBefore, startOfDay } from "date-fns";
-import { SendIcon, SquarePen, XIcon } from "lucide-react";
+import { SquarePen, XIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -28,6 +28,7 @@ import type { EventDetails } from "@/lib/services/get-event-details";
 import { useAuth } from "@/providers/auth";
 import { format } from "@/utils/tz-format";
 import { RoleRadioItems } from "./role-radio-items";
+import { ShareEventButton } from "../share-button";
 
 type Props = {
   eventId?: number;
@@ -181,22 +182,6 @@ export const EventDetailsDrawer = (props: Props) => {
     createSignup({ eventId: id, roleId: _selectedRole });
   };
 
-  const onShareButtonClicked = async () => {
-    const url = window.location.href;
-    const shareDetails = { url };
-    if (navigator.share) {
-      try {
-        await navigator.share(shareDetails).then(() => {});
-      } catch (error) {
-        console.log("Sharing failed due to: ", error);
-      }
-    } else {
-      alert(
-        "Sharing is currently not supported on this browser, please switch to another one.",
-      );
-    }
-  };
-
   const descriptionDetailCss = css({
     "& a": {
       color: "blue.light.7",
@@ -241,15 +226,7 @@ export const EventDetailsDrawer = (props: Props) => {
                     <Sheet.Title fontSize="2xl">{details?.title}</Sheet.Title>
                   </Flex>
                   <Flex gap="2" alignItems={"flex-end"}>
-                    <Button
-                      size="sm"
-                      colorPalette="olive"
-                      variant="ghost"
-                      onClick={() => onShareButtonClicked()}
-                    >
-                      <SendIcon />
-                      Share
-                    </Button>
+                    <ShareEventButton title="Share" />
                     {user?.roles?.includes("admin") && (
                       <Link
                         className={button({
