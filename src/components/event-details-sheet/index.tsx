@@ -27,8 +27,8 @@ import { Sheet } from "@/components/ui/sheet";
 import type { EventDetails } from "@/lib/services/get-event-details";
 import { useAuth } from "@/providers/auth";
 import { format } from "@/utils/tz-format";
-import { RoleRadioItems } from "./role-radio-items";
 import { ShareEventButton } from "../share-button";
+import { RoleRadioItems } from "./role-radio-items";
 
 type Props = {
   eventId?: number;
