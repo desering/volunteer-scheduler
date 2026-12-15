@@ -15,6 +15,7 @@ import {
 } from "react";
 import { css } from "styled-system/css";
 import { Flex, HStack, panda } from "styled-system/jsx";
+import { button } from "styled-system/recipes";
 import { createSignup as createSignupAction } from "@/actions/create-signup";
 import { deleteSignup as deleteSignupAction } from "@/actions/delete-signup";
 import { Alert } from "@/components/ui/alert";
@@ -187,16 +188,11 @@ export const EventDetailsDrawer = (props: Props) => {
       try {
         await navigator.share(shareDetails).then(() => {});
       } catch (error) {
-        if (error instanceof Error) {
-          const errorMessage = error.toString();
-          if (!errorMessage.includes("AbortError")) {
-            alert("Sharing failed!");
-          }
-        }
+        console.log("Sharing failed due to: ", error);
       }
     } else {
       alert(
-        "Sharing is currently not supported on this browser, please switch to a one.",
+        "Sharing is currently not supported on this browser, please switch to another one.",
       );
     }
   };
@@ -248,34 +244,22 @@ export const EventDetailsDrawer = (props: Props) => {
                     <Button
                       size="sm"
                       colorPalette="olive"
-                      loading={
-                        details === undefined ||
-                        isCreating ||
-                        isDeleting ||
-                        isFetchingEvents
-                      }
                       variant="ghost"
                       onClick={() => onShareButtonClicked()}
                     >
                       <SendIcon />
                       Share
                     </Button>
-
                     {user?.roles?.includes("admin") && (
-                      <Button
-                        size="sm"
-                        loading={
-                          details === undefined ||
-                          isCreating ||
-                          isDeleting ||
-                          isFetchingEvents
-                        }
+                      <Link
+                        className={button({
+                          size: "sm",
+                        })}
+                        href={`/admin/collections/events/${details?.id}`}
                       >
                         <SquarePen />
-                        <Link href={`/admin/collections/events/${details?.id}`}>
-                          Edit
-                        </Link>
-                      </Button>
+                        Edit
+                      </Link>
                     )}
                   </Flex>
                   <Sheet.Description>
