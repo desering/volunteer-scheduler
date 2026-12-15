@@ -3,7 +3,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import confetti from "canvas-confetti";
 import { isBefore, startOfDay } from "date-fns";
-import { SquarePenIcon, XIcon } from "lucide-react";
+import { SquarePen, XIcon } from "lucide-react";
 import Link from "next/link";
 import {
   Fragment,
@@ -15,6 +15,7 @@ import {
 } from "react";
 import { css } from "styled-system/css";
 import { Flex, HStack, panda } from "styled-system/jsx";
+import { button } from "styled-system/recipes";
 import { createSignup as createSignupAction } from "@/actions/create-signup";
 import { deleteSignup as deleteSignupAction } from "@/actions/delete-signup";
 import { Alert } from "@/components/ui/alert";
@@ -26,6 +27,7 @@ import { Sheet } from "@/components/ui/sheet";
 import type { EventDetails } from "@/lib/services/get-event-details";
 import { useAuth } from "@/providers/auth";
 import { format } from "@/utils/tz-format";
+import { ShareEventButton } from "../share-button";
 import { RoleRadioItems } from "./role-radio-items";
 
 type Props = {
@@ -222,19 +224,18 @@ export const EventDetailsDrawer = (props: Props) => {
                 <Sheet.Header>
                   <Flex gap="2" alignItems={"flex-end"}>
                     <Sheet.Title fontSize="2xl">{details?.title}</Sheet.Title>
+                  </Flex>
+                  <Flex gap="2" alignItems={"flex-end"}>
+                    <ShareEventButton title="Share" />
                     {user?.roles?.includes("admin") && (
                       <Link
-                        href={`/admin/collections/events/${details?.id}`}
-                        target={"_blank"}
-                        className={css({
-                          textDecoration: "underline",
-                          fontSize: "xl",
+                        className={button({
+                          size: "sm",
                         })}
+                        href={`/admin/collections/events/${details?.id}`}
                       >
-                        <HStack gap={1}>
-                          edit
-                          <SquarePenIcon size={16} />
-                        </HStack>
+                        <SquarePen />
+                        Edit
                       </Link>
                     )}
                   </Flex>
