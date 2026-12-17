@@ -3474,7 +3474,8 @@
       "schema": "public",
       "values": [
         "inline",
-        "send-event-signup-confirmation-email"
+        "send-event-signup-confirmation-email",
+        "send-event-cancellation-email"
       ]
     },
     "public.enum_payload_jobs_log_state": {
@@ -3490,7 +3491,8 @@
       "schema": "public",
       "values": [
         "inline",
-        "send-event-signup-confirmation-email"
+        "send-event-signup-confirmation-email",
+        "send-event-cancellation-email"
       ]
     }
   },
@@ -3504,6 +3506,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "36467474-9482-4c78-8df2-d2aa9adbc94d",
+  "id": "bcb51917-919e-402f-883c-986ed5851078",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

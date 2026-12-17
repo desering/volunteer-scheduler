@@ -16,7 +16,7 @@ import * as migration_20260511_215545_add_payload_jobs from './20260511_215545_a
 import * as migration_20261004_160945_add_default_role from './20261004_160945_add_default_role';
 import * as migration_20261022_084245_payload_v3_91_0 from './20261022_084245_payload_v3_91_0';
 import * as migration_20261024_163050_add_event_cancellation_email_task from './20261024_163050_add_event_cancellation_email_task';
-import * as migration_20261206_152431_web_push_base from './20261206_152431_web_push_base';
+import * as migration_20261217_230145_web_push from './20261217_230145_web_push';
 
 export const migrations = [
   {
@@ -107,11 +107,11 @@ export const migrations = [
   {
     up: migration_20261024_163050_add_event_cancellation_email_task.up,
     down: migration_20261024_163050_add_event_cancellation_email_task.down,
-    name: "20261024_163050_add_event_cancellation_email_task"
+    name: '20261024_163050_add_event_cancellation_email_task',
   },
   {
-    up: migration_20261206_152431_web_push_base.up,
-    down: migration_20261206_152431_web_push_base.down,
-    name: '20261206_152431_web_push_base'
+    up: migration_20261217_230145_web_push.up,
+    down: migration_20261217_230145_web_push.down,
+    name: '20261217_230145_web_push'
   },
 ];
