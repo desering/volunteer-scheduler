@@ -11,6 +11,7 @@ import { EventTemplates } from "./collections/event-templates";
 import { Events } from "./collections/events";
 import { sendCancellationEmailTask } from "./collections/events/tasks/send-event-cancellation-email";
 import { Locations } from "./collections/locations";
+import { NotificationRegistrations } from "./collections/notification-registrations";
 import { Roles } from "./collections/roles";
 import { Sections } from "./collections/sections";
 import { Signups } from "./collections/signups";
@@ -108,6 +109,7 @@ export default buildConfig({
     EventTemplates,
     Events,
     Locations,
+    NotificationRegistrations,
     Roles,
     Sections,
     Signups,

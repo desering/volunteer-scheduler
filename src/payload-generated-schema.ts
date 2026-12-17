@@ -407,6 +407,40 @@ export const locations = pgTable(
   ],
 );
 
+export const notification_registrations = pgTable(
+  "notification_registrations",
+  {
+    id: serial("id").primaryKey(),
+    endpoint: varchar("endpoint").notNull(),
+    registration: jsonb("registration").notNull(),
+    user: integer("user_id")
+      .notNull()
+      .references(() => users.id, {
+        onDelete: "set null",
+      }),
+    updatedAt: timestamp("updated_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+    createdAt: timestamp("created_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (columns) => [
+    uniqueIndex("notification_registrations_endpoint_idx").on(columns.endpoint),
+    index("notification_registrations_user_idx").on(columns.user),
+    index("notification_registrations_updated_at_idx").on(columns.updatedAt),
+    index("notification_registrations_created_at_idx").on(columns.createdAt),
+  ],
+);
+
 export const roles = pgTable(
   "roles",
   {
@@ -1071,6 +1105,16 @@ export const relations_events = relations(events, ({ many }) => ({
   }),
 }));
 export const relations_locations = relations(locations, () => ({}));
+export const relations_notification_registrations = relations(
+  notification_registrations,
+  ({ one }) => ({
+    user: one(users, {
+      fields: [notification_registrations.user],
+      references: [users.id],
+      relationName: "user",
+    }),
+  }),
+);
 export const relations_roles = relations(roles, ({ one }) => ({
   event: one(events, {
     fields: [roles.event],
@@ -1258,6 +1302,7 @@ type DatabaseSchema = {
   events: typeof events;
   events_rels: typeof events_rels;
   locations: typeof locations;
+  notification_registrations: typeof notification_registrations;
   roles: typeof roles;
   sections: typeof sections;
   signups: typeof signups;
@@ -1284,6 +1329,7 @@ type DatabaseSchema = {
   relations_events_rels: typeof relations_events_rels;
   relations_events: typeof relations_events;
   relations_locations: typeof relations_locations;
+  relations_notification_registrations: typeof relations_notification_registrations;
   relations_roles: typeof relations_roles;
   relations_sections: typeof relations_sections;
   relations_signups: typeof relations_signups;

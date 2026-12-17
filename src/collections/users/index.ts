@@ -7,7 +7,7 @@ import { hasRole, or } from "../access";
 const editorOwnAccount: Access = ({ req }) =>
   req.user?.roles === "editor" ? { id: { equals: req.user.id } } : false;
 
-const adminOrSelf: FieldAccess = ({ req, id }) =>
+export const adminOrSelf: FieldAccess = ({ req, id }) =>
   !!req.user && (hasRole("admin")({ req }) || req.user.id === id);
 
 export const Users: CollectionConfig = {
