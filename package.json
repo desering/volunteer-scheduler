@@ -66,7 +66,7 @@
     "@pandacss/dev": "1.12.3",
     "@pandacss/preset-base": "1.12.3",
     "@park-ui/panda-preset": "0.43.1",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.11",
     "@types/nodemailer": "8.0.2",
     "@types/react": "19.3.3",
