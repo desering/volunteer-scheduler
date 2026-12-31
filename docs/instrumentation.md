@@ -1,6 +1,6 @@
 # Instrumentation
 
-This document describes how logging, metrics, and tracing are implemented in the application.
+This document describes how logs and metrics are implemented in the application.
 
 ## Logs
 
@@ -12,9 +12,13 @@ For configuration details and usage guidelines, see [Logging](./Logging.md).
 
 Metrics are collected using [OpenTelemetry Metrics](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/metrics.md#add-manual-instrumentation).
 
-Custom metrics should be recorded via the `trackRequest` function, exposed as the `OtelMetrics` inside `utils/otel`. This utility wraps the OpenTelemetry `metrics.getMeter` API and provides a consistent interface for recording application metrics.
+Custom metrics should be recorded via the `trackRequest` function, exposed as
+the `OtelMetrics` inside `utils/otel`. This utility wraps the OpenTelemetry
+`metrics.getMeter` API and provides a consistent interface for recording
+application metrics.
 
-The metrics export destination can be configured via the `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` variable in the `.env` file.
+The metrics export destination can be configured via the
+`OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` variable in the `.env` file.
 
 ### Recording metrics manually
 
@@ -36,7 +40,8 @@ This records:
 
 ### HTTP API metrics wrapper
 
-For most API routes, a shared HTTP wrapper is available that automatically records common metrics. The wrapper performs the following actions:
+For most API routes, a shared HTTP wrapper is available that automatically
+records common metrics. The wrapper performs the following actions:
 
 1. Increments the HTTP request counter
 2. Records the request duration
@@ -56,12 +61,3 @@ export const GET = route(
   },
 );
 ```
-
-## Traces
-
-HTTP requests are automatically instrumented and exported as traces using the default OpenTelemetry setup.
-
-For custom trace instrumentation, refer to the
-[OpenTelemetry Tracing documentation](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/tracing.md).
-
-The metrics export destination can be configured via the `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` variable in the `.env` file.
