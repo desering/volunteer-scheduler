@@ -4,6 +4,7 @@ import {
   collectCancellationRecipients,
   queueCancellationEmails,
 } from "./hooks/cancellation-emails";
+import { registerEventChange } from "./hooks/register-event-change";
 
 export const Events: CollectionConfig = {
   slug: "events",
@@ -155,6 +156,7 @@ export const Events: CollectionConfig = {
     },
   ],
   hooks: {
+    beforeChange: [registerEventChange],
     beforeDelete: [
       collectCancellationRecipients,
       async ({ id, req }) => {
